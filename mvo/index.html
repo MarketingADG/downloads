@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESG — ADG Groep</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* ADG Groep — Design Tokens
+ * Sofia Pro is the brand typeface across all ADG properties.
+ * Primary brand red is used sparingly for CTAs, focus, and accents.
+ */
+
+/* ---------- Webfont declarations ---------- */
+
+
+@font-face {
+  font-family: "Sofia Pro";
+  src: url("/huurpagina/assets/fonts/SofiaPro-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+@font-face {
+  font-family: "Sofia Pro";
+  src: url("/huurpagina/assets/fonts/SofiaPro-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+@font-face {
+  font-family: "Sofia Pro";
+  src: url("/huurpagina/assets/fonts/SofiaPro-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Sofia Pro";
+  src: url("/huurpagina/assets/fonts/SofiaPro-Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+@font-face {
+  font-family: "Sofia Pro";
+  src: url("/huurpagina/assets/fonts/SofiaPro-Black.otf") format("opentype");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+
+:root {
+  /* ---------- Brand colors ---------- */
+  --adg-red:        #ca2222;   /* primary CTA / accent */
+  --adg-red-hover:  #b01c1c;
+  --adg-red-press:  #951616;
+  --adg-red-soft:   #fde9e9;   /* tint backgrounds */
+
+  --adg-ink:        #282830;   /* secondary / dark UI surface */
+  --adg-ink-90:     #3a3a45;
+  --adg-ink-70:     #5a5a66;
+
+  --adg-white:      #ffffff;
+  --adg-paper:      #fafafa;   /* near-white page bg */
+  --adg-surface:    #f5f6f7;   /* subtle surface / map / form bg */
+
+  /* ---------- Neutrals (grayscale ladder) ---------- */
+  --gray-0:  #ffffff;
+  --gray-50: #fafafa;
+  --gray-100:#f5f6f7;
+  --gray-200:#ececee;
+  --gray-300:#d9dadd;
+  --gray-400:#b4b6bb;
+  --gray-500:#8a8c93;
+  --gray-600:#5a5a66;
+  --gray-700:#3a3a45;
+  --gray-800:#282830;
+  --gray-900:#15151a;
+
+  /* ---------- Semantic foreground ---------- */
+  --fg-1: var(--adg-ink);     /* primary text */
+  --fg-2: var(--gray-600);    /* secondary text / labels */
+  --fg-3: var(--gray-500);    /* tertiary / placeholder */
+  --fg-on-dark: var(--adg-white);
+  --fg-on-red:  var(--adg-white);
+  --fg-link:    var(--adg-red);
+
+  /* ---------- Semantic backgrounds ---------- */
+  --bg-page:    var(--adg-paper);
+  --bg-card:    var(--adg-white);
+  --bg-subtle:  var(--adg-surface);
+  --bg-dark:    var(--adg-ink);
+  --bg-accent:  var(--adg-red);
+
+  /* ---------- Borders ---------- */
+  --border-subtle: #ececee;
+  --border-default:#d9dadd;
+  --border-strong: #b4b6bb;
+
+  /* ---------- Status ---------- */
+  --status-success: #1a8754;
+  --status-warning: #e89a2b;
+  --status-danger:  #e25b1c;
+  --status-info:    #1f6feb;
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Sofia Pro", "Sofia Sans", -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type scale — derived from the dealer site (Toyota property) */
+  --fs-display:   56px;
+  --fs-h1:        40px;
+  --fs-h2:        30px;
+  --fs-h3:        22px;
+  --fs-h4:        18px;
+  --fs-body-lg:   17px;
+  --fs-body:      15px;
+  --fs-body-sm:   13px;
+  --fs-caption:   12px;
+  --fs-eyebrow:   12px;
+
+  --lh-tight: 1.1;   /* @kind font */
+  --lh-snug:  1.25;  /* @kind font */
+  --lh-base:  1.5;   /* @kind font */
+  --lh-loose: 1.7;   /* @kind font */
+
+  --fw-light:    300; /* @kind font */
+  --fw-regular:  400; /* @kind font */
+  --fw-medium:   500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold:     700; /* @kind font */
+  --fw-black:    900; /* @kind font */
+
+  /* ---------- Spacing scale ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  32px;
+  --space-8:  40px;
+  --space-9:  48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* ---------- Shadows / elevation ---------- */
+  --shadow-1: 0 1px 2px rgba(20, 20, 30, 0.06);
+  --shadow-2: 0 2px 8px rgba(20, 20, 30, 0.08);
+  --shadow-3: 0 8px 24px rgba(20, 20, 30, 0.10);
+  --shadow-4: 0 16px 40px rgba(20, 20, 30, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(202, 34, 34, 0.25);
+
+  /* ---------- Motion ---------- */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);     /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* @kind other */
+  --dur-fast:  120ms; /* @kind other */
+  --dur-base:  220ms; /* @kind other */
+  --dur-slow:  420ms; /* @kind other */
+
+  /* ---------- Layout ---------- */
+  --container-max: 1280px;
+  --gutter:        24px;
+}
+
+/* ---------- Semantic element styles ---------- */
+html, body {
+  font-family: var(--font-sans);
+  color: var(--fg-1);
+  background: var(--bg-page);
+  font-size: var(--fs-body);
+  line-height: var(--lh-base);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  color: var(--fg-1);
+}
+h2, .h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.005em;
+}
+h3, .h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+}
+h4, .h4 {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+}
+p, .p { font-size: var(--fs-body); line-height: var(--lh-base); }
+.lead { font-size: var(--fs-body-lg); line-height: var(--lh-base); color: var(--fg-2); }
+.caption { font-size: var(--fs-caption); color: var(--fg-2); }
+.eyebrow {
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+a { color: var(--fg-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--font-mono); font-size: 0.95em; }
+
+</style>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--gray-900); color: rgba(255,255,255,0.86); }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; }
+  ::selection { background: var(--adg-red); color: #fff; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  .placeholder {
+    display: inline-block;
+    background: repeating-linear-gradient(135deg, #4a3a00, #4a3a00 6px, #3a2e00 6px, #3a2e00 12px);
+    border: 1px dashed #c99a2e;
+    color: #ffd479;
+    font-size: 0.82em;
+    font-weight: var(--fw-bold);
+    padding: 2px 8px;
+    border-radius: var(--radius-xs);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .placeholder.light {
+    background: repeating-linear-gradient(135deg, #fff3cd, #fff3cd 6px, #ffe4a8 6px, #ffe4a8 12px);
+    border: 1px dashed #a3760a;
+    color: #6b4e00;
+  }
+
+  .eyebrow { font-size: var(--fs-eyebrow); font-weight: var(--fw-bold); letter-spacing: 0.12em; text-transform: uppercase; color: var(--adg-red); }
+  .eyebrow.on-dark-muted { color: #ff9d9d; }
+
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+  .fade-up.in-view { opacity: 1; transform: translateY(0); }
+
+  /* ---------- NAV ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(21,21,26,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: var(--space-4) var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
+  .logo-mark svg { height: 26px; width: auto; }
+  .logo-mark .cls-1 { fill: #fff; }
+  .logo-mark .cls-2 { fill: var(--adg-red); }
+  .nav-links { display: flex; gap: var(--space-7); list-style: none; flex-wrap: wrap; }
+  .nav-links a { font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); letter-spacing: 0.03em; text-transform: uppercase; color: rgba(255,255,255,0.6); padding: var(--space-2) 0; border-bottom: 2px solid transparent; transition: color var(--dur-fast), border-color var(--dur-fast); }
+  .nav-links a:hover, .nav-links a.active { color: #fff; border-bottom-color: var(--adg-red); }
+  @media (max-width: 860px) { .nav-links { gap: var(--space-4); overflow-x: auto; } .nav-inner { flex-wrap: nowrap; } }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--space-11) var(--gutter); overflow: hidden;
+    background:
+      radial-gradient(ellipse 900px 500px at 18% 15%, rgba(202,34,34,0.28), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 85% 85%, rgba(202,34,34,0.14), transparent 60%),
+      linear-gradient(180deg, #15151a 0%, #1c1c22 60%, #15151a 100%);
+  }
+  .hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black, transparent); pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: var(--space-3); color: #ff9d9d; margin-bottom: var(--space-6); }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ""; width: 28px; height: 1px; background: #ff9d9d; }
+  h1.hero-title { font-size: clamp(2.6rem, 7vw, 5.2rem); font-weight: var(--fw-black); line-height: 0.98; letter-spacing: -0.01em; text-transform: uppercase; color: #fff; }
+  h1.hero-title .accent { color: var(--adg-red); display: block; }
+  .hero-sub { margin-top: var(--space-6); font-size: var(--fs-body-lg); color: rgba(255,255,255,0.68); max-width: 520px; margin-left: auto; margin-right: auto; }
+  .hero-scroll-hint { position: absolute; bottom: var(--space-8); left: 50%; transform: translateX(-50%); font-size: var(--fs-caption); color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; z-index: 1; }
+
+  /* ---------- QUOTE ---------- */
+  .quote-section { background: #1c1c22; padding: var(--space-12) var(--gutter); text-align: center; }
+  .quote-section blockquote { max-width: 780px; margin: 0 auto; font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: var(--fw-medium); line-height: var(--lh-snug); color: rgba(255,255,255,0.85); }
+  .quote-section blockquote::before { content: "\201C"; color: var(--adg-red); }
+  .quote-section blockquote::after { content: "\201D"; color: var(--adg-red); }
+  .quote-cite { display: block; margin-top: var(--space-6); font-size: var(--fs-body-sm); color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section.block { padding: var(--space-12) var(--gutter); }
+  .block-head { max-width: 720px; margin: 0 auto var(--space-10); text-align: center; }
+  .block-head .eyebrow { display: block; margin-bottom: var(--space-4); }
+  .block-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: var(--fw-black); text-transform: uppercase; color: #fff; letter-spacing: -0.01em; }
+  .block-lead { margin-top: var(--space-5); font-size: var(--fs-body-lg); color: rgba(255,255,255,0.6); }
+
+  /* ---------- IDENTITY ---------- */
+  .identity { background: #15151a; }
+  .identity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-11); align-items: start; }
+  .identity-badge { display: inline-block; background: rgba(202,34,34,0.15); color: #ff9d9d; font-weight: var(--fw-bold); font-size: var(--fs-body-sm); letter-spacing: 0.05em; padding: var(--space-2) var(--space-5); border-radius: var(--radius-pill); margin-bottom: var(--space-6); }
+  .identity h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); color: #fff; font-weight: var(--fw-black); text-transform: uppercase; margin-bottom: var(--space-5); }
+  .identity p { color: rgba(255,255,255,0.62); font-size: var(--fs-body); margin-bottom: var(--space-5); }
+  .pull-quote { border-left: 3px solid var(--adg-red); padding-left: var(--space-6); font-size: var(--fs-body-lg); font-style: italic; color: rgba(255,255,255,0.75); margin-top: var(--space-7); }
+
+  .stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .stat-card { background: #1c1c22; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: var(--space-7) var(--space-6); }
+  .stat-card .sv { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: var(--fw-black); color: #fff; }
+  .stat-card .sl { font-size: var(--fs-body-sm); color: rgba(255,255,255,0.5); margin-top: var(--space-2); line-height: var(--lh-snug); }
+  .stat-card .sl .placeholder { margin-top: var(--space-2); display: inline-block; }
+  @media (max-width: 860px) { .identity-grid { grid-template-columns: 1fr; } .stat-cards { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline { margin-top: var(--space-11); display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-5); }
+  .timeline-item { border-top: 2px solid var(--adg-red); padding-top: var(--space-4); }
+  .timeline-item .ty { font-size: var(--fs-body-sm); font-weight: var(--fw-black); color: var(--adg-red); letter-spacing: 0.04em; }
+  .timeline-item p { font-size: var(--fs-body-sm); color: rgba(255,255,255,0.55); margin-top: var(--space-2); }
+  @media (max-width: 860px) { .timeline { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- SECTOR CHIPS ---------- */
+  .chip-row { margin-top: var(--space-9); display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+  .chip { font-size: var(--fs-body-sm); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: 0.04em; padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.75); }
+
+  /* ---------- PILLARS ---------- */
+  .pillars { background: #1c1c22; }
+  .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+  .pillar-card { background: #15151a; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: var(--space-8) var(--space-6); transition: border-color var(--dur-base), transform var(--dur-base); }
+  .pillar-card:hover { border-color: var(--adg-red); transform: translateY(-4px); }
+  .pillar-num { font-size: var(--fs-caption); color: var(--adg-red); font-weight: var(--fw-black); letter-spacing: 0.08em; margin-bottom: var(--space-4); }
+  .pillar-card h4 { color: #fff; font-size: var(--fs-h3); font-weight: var(--fw-black); text-transform: uppercase; margin-bottom: var(--space-4); }
+  .pillar-card p { color: rgba(255,255,255,0.55); font-size: var(--fs-body-sm); }
+  @media (max-width: 900px) { .pillar-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- DEEP-DIVE (milieu / sociaal / bestuur) ---------- */
+  .deep-dive:nth-of-type(odd) { background: #15151a; }
+  .deep-dive:nth-of-type(even) { background: #1c1c22; }
+
+  .kpi-table { width: 100%; border-collapse: collapse; margin: var(--space-9) 0 var(--space-4); max-width: 900px; margin-left: auto; margin-right: auto; }
+  .kpi-table th { text-align: left; font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.04em; color: rgba(255,255,255,0.4); font-weight: var(--fw-semibold); padding: var(--space-3) var(--space-4); border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .kpi-table td { padding: var(--space-4); border-bottom: 1px solid rgba(255,255,255,0.08); font-size: var(--fs-body); color: rgba(255,255,255,0.8); vertical-align: top; }
+  .kpi-table td.val { white-space: nowrap; font-weight: var(--fw-bold); color: #fff; }
+  .kpi-table td.src { color: rgba(255,255,255,0.4); font-size: var(--fs-body-sm); }
+  .kpi-note { max-width: 900px; margin: 0 auto var(--space-10); font-size: var(--fs-caption); color: rgba(255,255,255,0.4); text-align: center; }
+
+  .initiative-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-7); max-width: 980px; margin: 0 auto; }
+  .initiative-card { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-5); }
+  .ic-dark { width: 40px; height: 40px; border-radius: var(--radius-md); background: rgba(202,34,34,0.15); color: #ff8b8b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ic-dark svg { width: 20px; height: 20px; stroke-width: 1.75; }
+  .initiative-card h4 { color: #fff; font-size: var(--fs-body-lg); font-weight: var(--fw-bold); margin-bottom: var(--space-2); }
+  .initiative-card p { color: rgba(255,255,255,0.6); font-size: var(--fs-body); }
+  @media (max-width: 860px) { .initiative-grid { grid-template-columns: 1fr; } }
+
+  .teaser-card { max-width: 900px; margin: var(--space-9) auto 0; border: 1px dashed rgba(255,255,255,0.2); border-radius: var(--radius-lg); padding: var(--space-8); text-align: center; }
+  .teaser-card h4 { color: rgba(255,255,255,0.7); font-size: var(--fs-body-lg); margin-bottom: var(--space-2); }
+  .teaser-card p { color: rgba(255,255,255,0.45); font-size: var(--fs-body-sm); }
+
+  /* ---------- CERTIFICERINGEN ---------- */
+  .cert-hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); max-width: 960px; margin: 0 auto var(--space-10); }
+  .cert-hero-card { background: #1c1c22; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: var(--space-7); text-align: center; }
+  .cert-hero-card.confirmed { border-color: rgba(202,34,34,0.4); }
+  .cert-hero-card .cn { font-size: var(--fs-h3); font-weight: var(--fw-black); color: #fff; margin-bottom: var(--space-2); }
+  .cert-hero-card .cs { font-size: var(--fs-body-sm); color: rgba(255,255,255,0.5); }
+  .cert-status { display: inline-block; margin-top: var(--space-4); font-size: var(--fs-caption); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: 0.05em; padding: var(--space-1) var(--space-4); border-radius: var(--radius-pill); }
+  .cert-status.ok { background: rgba(26,135,84,0.18); color: #4fd48a; }
+  .cert-status.pending { background: rgba(232,154,43,0.18); color: #f2b654; }
+
+  .cert-grid-full { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-4); max-width: 1100px; margin: 0 auto; }
+  .cert-chip { border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); padding: var(--space-5) var(--space-3); text-align: center; background: #15151a; }
+  .cert-chip .cc-name { font-size: var(--fs-body-sm); font-weight: var(--fw-bold); color: #fff; }
+  .cert-chip .cc-sub { display: block; font-size: 11px; color: rgba(255,255,255,0.4); margin-top: var(--space-1); }
+  @media (max-width: 900px) { .cert-hero-grid { grid-template-columns: 1fr; } .cert-grid-full { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 901px) and (max-width: 1100px) { .cert-grid-full { grid-template-columns: repeat(3, 1fr); } }
+
+  /* ---------- IMPACT COUNTERS ---------- */
+  .impact { background: linear-gradient(180deg, #15151a, #1c1c22); text-align: center; }
+  .impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-7); max-width: 1080px; margin: 0 auto; }
+  .impact-card .cn { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: var(--fw-black); color: var(--adg-red); line-height: 1; }
+  .impact-card .cl { margin-top: var(--space-3); font-size: var(--fs-body-sm); text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.5); }
+  .impact-card .cd { margin-top: var(--space-2); font-size: var(--fs-caption); color: rgba(255,255,255,0.35); }
+  @media (max-width: 860px) { .impact-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- CASE STUDY ---------- */
+  .case-study { background: #1c1c22; }
+  .case-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--space-11); align-items: center; max-width: 1100px; margin: 0 auto; }
+  .case-visual { aspect-ratio: 4/3; border-radius: var(--radius-lg); background: linear-gradient(135deg, #282830, #15151a); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.25); font-size: var(--fs-body-sm); text-align: center; padding: var(--space-6); }
+  .case-eyebrow { color: #ff9d9d; }
+  .case-grid h3 { color: #fff; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: var(--fw-black); text-transform: uppercase; margin: var(--space-4) 0 var(--space-5); }
+  .case-grid p { color: rgba(255,255,255,0.62); margin-bottom: var(--space-4); }
+  .case-list { list-style: none; margin-top: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); }
+  .case-list li { padding-left: var(--space-6); position: relative; font-size: var(--fs-body-sm); color: rgba(255,255,255,0.65); }
+  .case-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; background: var(--adg-red); border-radius: 2px; }
+  @media (max-width: 860px) { .case-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- STATUS + FOOTER ---------- */
+  .status-bar { background: #0f0f13; padding: var(--space-6) var(--gutter); }
+  .status-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; font-size: var(--fs-body-sm); color: rgba(255,255,255,0.4); }
+  .status-inner code { color: rgba(255,255,255,0.6); }
+  footer { background: #0a0a0d; color: rgba(255,255,255,0.35); padding: var(--space-8) var(--gutter); font-size: var(--fs-body-sm); }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
+  .footer-links a { color: rgba(255,255,255,0.5); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo-mark">
+      <svg viewBox="0 0 364.4 208.14" xmlns="http://www.w3.org/2000/svg"><path class="cls-1" d="m92.8,122.96l-10.71-30.16h-48.36l-10.53,30.16H0L46.22,0h23.56l46.04,122.96h-23.02Zm-52.47-49.08h35.16l-17.49-49.97-17.67,49.97Z"></path><path class="cls-1" d="m173.83,0c35.16,0,55.68,26.77,55.68,61.75s-20.52,61.21-55.68,61.21h-48.19V0h48.19Zm0,103.51c22.31,0,33.73-18.92,33.73-41.76s-11.42-42.3-33.73-42.3h-26.41v84.06h26.41Z"></path><path class="cls-1" d="m204.6,152.71h6.83v31.57c0,17.35-7.85,23.87-19.95,23.87-6.67,0-12.88-3.38-16.49-9.82l5.81-3.06c2.28,4.16,6.6,6.44,10.68,6.44,8.09,0,13.11-4.56,13.11-16.96v-1.1c-2.43,4.16-7.77,6.68-13.04,6.68-10.05,0-18.38-7.77-18.38-19.32s8.25-19.24,18.3-19.24c5.5,0,10.68,2.43,13.11,6.68v-5.73Zm0,18.22c0-7.93-6.44-12.72-12.49-12.72-6.67,0-12.01,5.34-12.01,12.72s5.34,12.96,12.01,12.96,12.49-5.1,12.49-12.96Z"></path><path class="cls-1" d="m243,153.18l-1.1,6.44c-1.96-.94-3.93-1.26-5.34-1.26-7.3,0-10.21,7.93-10.21,17.59v13.43h-6.91v-36.67h6.91v8.32c1.88-6.44,5.42-9.27,10.29-9.27,2.59,0,5.26.71,6.36,1.41Z"></path><path class="cls-1" d="m242.14,171c0-11.62,8.72-19.24,19.16-19.24s19.24,7.62,19.24,19.24-8.8,19.32-19.24,19.32-19.16-7.7-19.16-19.32Zm31.57,0c0-7.54-5.65-12.8-12.41-12.8s-12.25,5.26-12.25,12.8,5.58,12.88,12.25,12.88,12.41-5.26,12.41-12.88Z"></path><path class="cls-1" d="m320.58,173.99h-29.84c1.02,6.52,5.73,9.89,12.01,9.89,4.48,0,8.56-2.04,10.68-5.73l5.89,2.36c-3.14,6.36-9.74,9.82-16.8,9.82-10.44,0-18.85-7.77-18.85-19.4s8.4-19.16,18.85-19.16,18.22,7.54,18.22,19.16c0,1.02-.08,2.04-.16,3.06Zm-6.67-5.89c-.86-6.28-5.34-9.89-11.39-9.89s-10.6,3.3-11.7,9.89h23.09Z"></path><path class="cls-1" d="m364.4,171.08c0,11.62-8.25,19.24-18.3,19.24-5.5,0-10.68-2.36-13.11-6.68v23.56h-6.83v-54.5h6.83v5.73c2.43-4.16,7.77-6.68,13.04-6.68,10.05,0,18.38,7.77,18.38,19.32Zm-6.91.08c0-7.3-5.34-12.96-12.09-12.96s-12.41,5.1-12.41,12.96,6.44,12.72,12.41,12.72c6.75,0,12.09-5.34,12.09-12.72Z"></path><path class="cls-2" d="m336.7,19.88l-8.47,7.72-6.27,5.71c-.06-.07-.12-.13-.18-.19-7.11-7.72-16.56-11.96-26.62-11.96-20.8,0-37.71,18.37-37.71,40.93,0,7.91,1.96,15.22,5.41,21.42l-15.42,13.18c-6.28-9.76-9.93-21.64-9.93-34.6,0-33.56,25.86-60.87,57.65-60.87,15.83,0,30.58,6.63,41.55,18.67Z"></path><path class="cls-2" d="m364.4,56.09v65.59h-19.94v-28.73c-2.79,5.44-6.56,10.43-11.22,14.8-10.32,9.67-24.21,15.22-38.08,15.22-12.1,0-23.22-3.74-32.4-10.23l15.98-13.66c4.94,2.54,10.5,3.95,16.42,3.95,14.95,0,30.82-10.59,34.38-27h-27.8v-19.94h62.67Z"></path></svg>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#overzicht" class="nav-link">Overzicht</a></li>
+      <li><a href="#pijlers" class="nav-link">Pijlers</a></li>
+      <li><a href="#environment" class="nav-link">Milieu</a></li>
+      <li><a href="#social" class="nav-link">Sociaal</a></li>
+      <li><a href="#governance" class="nav-link">Bestuur</a></li>
+      <li><a href="#certificeringen" class="nav-link">Certificeringen</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="overzicht" class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">ESG — eerste editie, 2026</div>
+    <h1 class="hero-title">GEDREVEN DOOR<span class="accent">AANDACHT</span></h1>
+    <p class="hero-sub">Onze ESG-visie in actie — milieu, sociaal en bestuur, met dezelfde aandacht als op de showroomvloer.</p>
+  </div>
+  <div class="hero-scroll-hint">Scroll ↓</div>
+</section>
+
+<section class="quote-section">
+  <blockquote class="fade-up">Overal tref je hetzelfde: betrokken mensen die echt voor je klaarstaan.</blockquote>
+  <span class="quote-cite">— ADG Groep</span>
+</section>
+
+<!-- IDENTITEIT -->
+<section class="block identity">
+  <div class="wrap identity-grid">
+    <div class="fade-up">
+      <span class="identity-badge">Onze identiteit</span>
+      <h3>Van Toyota-dealer naar mobiliteitsgroep</h3>
+      <p><strong style="color:#fff;">45+ jaar ervaring</strong> in Noord-Nederland <span class="placeholder">exact oprichtingsjaar te bevestigen</span> — ontstaan vanuit de Toyota-dealer in Hoogeveen, uitgegroeid tot een groep met 7 vestigingen en 150+ medewerkers die de schaalvoordelen van een grote dealergroep combineert met de warmte van een lokale garage.</p>
+      <p>Platte, gedecentraliseerde structuur: elke vestiging heeft een eigen after-sales-coördinator en sales-verantwoordelijke met volledige autonomie — zelfstandig een vervangende auto meegeven, of net iets meer inruilwaarde bieden, zonder toestemming vooraf.</p>
+      <div class="pull-quote">"Bij ADG Groep combineren we de kracht van een grote dealergroep met de warmte van een lokale garage."</div>
+    </div>
+    <div class="fade-up">
+      <div class="stat-cards">
+        <div class="stat-card"><div class="sv">150+</div><div class="sl">Medewerkers</div></div>
+        <div class="stat-card"><div class="sv">7</div><div class="sl">Vestigingen in Drenthe &amp; Groningen</div></div>
+        <div class="stat-card"><div class="sv">4</div><div class="sl">Merken — Toyota, Lexus, BYD, Suzuki</div></div>
+        <div class="stat-card"><div class="sv">4,6★</div><div class="sl">Google-score, 3.691 reviews</div></div>
+        <div class="stat-card"><div class="sv">1</div><div class="sl">Ambitie: totale mobiliteitspartner voor de regio</div></div>
+        <div class="stat-card"><div class="sv">2026</div><div class="sl">Genomineerd Drentse Onderneming van het Jaar</div></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="ty">Start</div><p>Toyota-dealer Hoogeveen<span class="placeholder" style="margin-top:6px;display:block;width:fit-content;">jaartal te bevestigen</span></p></div>
+        <div class="timeline-item"><div class="ty">Uitbreiding</div><p>Emmen &amp; Assen erbij — naam "Auto Drenthe Groep" ontstaat.</p></div>
+        <div class="timeline-item"><div class="ty">Feb 2023</div><p>Samenwerking Louwman Groep: Veendam en Groningen (Toyota/Lexus) erbij.</p></div>
+        <div class="timeline-item"><div class="ty">2023–2024</div><p>BYD Meppel en BYD Groningen geopend — volledig elektrisch ingericht.</p></div>
+        <div class="timeline-item"><div class="ty">Vandaag</div><p>Op weg naar totale mobiliteitspartner: lease, financiering, verzekering, verhuur.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="chip-row fade-up">
+    <span class="chip">Nieuwe auto's</span>
+    <span class="chip">Occasions</span>
+    <span class="chip">Private Lease</span>
+    <span class="chip">Zakelijk Leasen</span>
+    <span class="chip">Onderhoud &amp; Service</span>
+    <span class="chip">Autoverhuur</span>
+  </div>
+</section>
+
+<!-- PIJLERS -->
+<section id="pijlers" class="block pillars">
+  <div class="block-head fade-up">
+    <span class="eyebrow">Onze fundering</span>
+    <h2 class="block-title">De pijlers van ADG</h2>
+    <p class="block-lead">Vier uitgangspunten die terugkomen in elke vestiging, elk merk en elk klantcontact.</p>
+  </div>
+  <div class="pillar-grid">
+    <div class="pillar-card fade-up">
+      <div class="pillar-num">01</div>
+      <h4>Aandacht</h4>
+      <p>Mensen boven producten. Elke vestiging beslist zelf, zodat medewerkers vrijer en betrokkener zijn — en de klant dat direct terugziet.</p>
+    </div>
+    <div class="pillar-card fade-up">
+      <div class="pillar-num">02</div>
+      <h4>Duurzame mobiliteit</h4>
+      <p>Van BYD volledig elektrisch tot Toyota- en Suzuki-hybride: een breed aanbod dat de overstap naar schoner rijden toegankelijk maakt.</p>
+    </div>
+    <div class="pillar-card fade-up">
+      <div class="pillar-num">03</div>
+      <h4>Transparantie</h4>
+      <p>All-in, rijklare prijzen zonder verborgen kosten — op zowel occasions als leaseproducten. Wat er staat, is wat er betaald wordt.</p>
+    </div>
+    <div class="pillar-card fade-up">
+      <div class="pillar-num">04</div>
+      <h4>Lokale betrokkenheid</h4>
+      <p>Geworteld in Drenthe en Groningen: van World Cleanup Day tot ontwikkelingswerk in Gambia en steun aan bedreigde diersoorten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MILIEU -->
+<section id="environment" class="block deep-dive">
+  <div class="block-head fade-up">
+    <span class="eyebrow">Milieu</span>
+    <h2 class="block-title">Van showroomvloer tot vestiging</h2>
+    <p class="block-lead">Onze impact begint bij de keuze die we klanten geven, en loopt door naar hoe we onze eigen vestigingen runnen.</p>
+  </div>
+
+  <table class="kpi-table fade-up">
+    <thead><tr><th>Indicator</th><th>Waarde</th><th>Toelichting</th></tr></thead>
+    <tbody>
+      <tr><td>Aandeel elektrisch/hybride in nieuwverkoop</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+      <tr><td>Elektrisch/hybride aandeel eigen wagenpark</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+      <tr><td>Zonnepanelen op vestigingen</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+      <tr><td>Aantal laadpunten</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+      <tr><td>Energiebesparing sinds LED/sensoren</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="initiative-grid">
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="zap"></i></div>
+      <div>
+        <h4>Breed elektrisch en hybride aanbod</h4>
+        <p>BYD volledig elektrisch en DM-i hybride, Toyota's brede hybride-lineup (Yaris, Corolla, RAV4, bZ4X), Suzuki mild hybride. Twee volledig elektrisch ingerichte BYD-showrooms (Meppel-Zwolle en Groningen).</p>
+      </div>
+    </div>
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="lightbulb"></i></div>
+      <div>
+        <h4>Energieverbruik op de vestigingen</h4>
+        <p>LED-verlichting met bewegingssensoren, automatische deuren en infraroodverwarming, plus samenwerking met afvalverwerkers voor verantwoorde recycling in de werkplaatsen.</p>
+      </div>
+    </div>
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="plug-zap"></i></div>
+      <div>
+        <h4>Slim laden op de vestigingen</h4>
+        <p>Onze laadpalen werken met een tussenmeter die op basis van netcapaciteit stuurt, zodat het stroomnet bij onze vestigingen niet overbelast raakt.</p>
+      </div>
+    </div>
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="heart"></i></div>
+      <div>
+        <h4>Suzuki Rhino Club</h4>
+        <p>Ambassadeur van Stichting Suzuki Rhino Club — steun aan beschermingsprojecten in Kenia. De Rhino Club adopteerde recent twee neushoorns in Safaripark Beekse Bergen. Looptijd partnerschap: <span class="placeholder">nog aan te leveren</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAAL -->
+<section id="social" class="block deep-dive">
+  <div class="block-head fade-up">
+    <span class="eyebrow">Sociaal</span>
+    <h2 class="block-title">Investeren in mens &amp; maatschappij</h2>
+    <p class="block-lead">150+ vakmensen, en een rol in de regio die verder gaat dan auto's verkopen.</p>
+  </div>
+
+  <table class="kpi-table fade-up">
+    <thead><tr><th>Indicator</th><th>Waarde</th><th>Toelichting</th></tr></thead>
+    <tbody>
+      <tr><td>Medewerkers</td><td class="val">150+</td><td class="src">Exact aantal in fte volgt</td></tr>
+      <tr><td>Verzuimpercentage</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+      <tr><td>Medewerkerstevredenheid</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+      <tr><td>Veiligheid werkplaats (VCA)</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+      <tr><td>Klantwaardering (Google Reviews)</td><td class="val">4,6 / 5</td><td class="src">3.691 reviews — BYD-vestigingen: 4,9/5 op 327+ reviews</td></tr>
+    </tbody>
+  </table>
+
+  <div class="initiative-grid">
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="door-open"></i></div>
+      <div>
+        <h4>Afstand tot de arbeidsmarkt</h4>
+        <p>Bij het selecteren van kandidaten leggen we de nadruk op individuele kwaliteiten. Op dit moment werken 5 medewerkers bij ADG die een afstand hadden tot de arbeidsmarkt en nu volop in beweging zijn richting zelfstandige bijdrage.</p>
+      </div>
+    </div>
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="globe"></i></div>
+      <div>
+        <h4>Stichting Samen voor Gambia</h4>
+        <p>Al meer dan 15 jaar zet eigenaar Martin Jutstra zich in voor ontwikkelingswerk in Gambia, als voorzitter van Stichting Samen voor Gambia. Resultaat: diverse medische posten voor eerste hulp en bevallingszorg op afgelegen plaatsen.</p>
+      </div>
+    </div>
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="map-pin"></i></div>
+      <div>
+        <h4>Lokale betrokkenheid</h4>
+        <p>Actief bij World Cleanup Day — ons team ruimt samen met families afval op. Daarnaast steun aan goede doelen en lokale gemeenschappen via sponsoring in Drenthe en Groningen.</p>
+      </div>
+    </div>
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="handshake"></i></div>
+      <div>
+        <h4>Vertrouwen en autonomie</h4>
+        <p>Elke vestiging beslist zelf — bijvoorbeeld om zonder toestemming vooraf een vervangende auto mee te geven of net iets meer inruilwaarde te bieden. Dat maakt onze mensen vrijer en betrokkener.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="teaser-card fade-up">
+    <h4>Medewerkers aan het woord</h4>
+    <p>Nog toe te voegen: quotes van medewerkers over werken bij ADG.</p>
+  </div>
+</section>
+
+<!-- BESTUUR -->
+<section id="governance" class="block deep-dive">
+  <div class="block-head fade-up">
+    <span class="eyebrow">Bestuur</span>
+    <h2 class="block-title">Besturen dicht bij de klant</h2>
+    <p class="block-lead">Goed bestuur is bij ons geen rapportagestructuur, maar de keuze om beslissingen zo dicht mogelijk bij de klant te leggen.</p>
+  </div>
+
+  <table class="kpi-table fade-up">
+    <thead><tr><th>Indicator</th><th>Waarde</th><th>Toelichting</th></tr></thead>
+    <tbody>
+      <tr><td>Klachtenafhandelingsproces</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+      <tr><td>Diversiteit personeelsbestand/leiding</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+      <tr><td>Voorbereiding CSRD-rapportageplicht</td><td class="val"><span class="placeholder">nog aan te leveren</span></td><td class="src"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="initiative-grid">
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="building-2"></i></div>
+      <div>
+        <h4>Platte, gedecentraliseerde structuur</h4>
+        <p>Ons organogram toont management visueel onderaan — een bewuste keuze om de organisatie dienend te maken aan de vestigingen, niet omgekeerd.</p>
+      </div>
+    </div>
+    <div class="initiative-card fade-up">
+      <div class="ic-dark"><i data-lucide="message-circle"></i></div>
+      <div>
+        <h4>Transparantie naar klanten</h4>
+        <p>All-in, rijklare prijzen zonder verborgen kosten, op zowel occasions als leaseproducten. Wat er staat, is wat er betaald wordt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICERINGEN -->
+<section id="certificeringen" class="block">
+  <div class="block-head fade-up">
+    <span class="eyebrow">Certificeringen</span>
+    <h2 class="block-title">Bewezen erkenning</h2>
+    <p class="block-lead">Wat vaststaat, staat vast — de rest bevestigen we voordat het hier komt te staan.</p>
+  </div>
+
+  <div class="cert-hero-grid">
+    <div class="cert-hero-card confirmed fade-up">
+      <div class="cn">RDW</div>
+      <div class="cs">Officieel erkend</div>
+      <span class="cert-status ok">Bevestigd</span>
+    </div>
+    <div class="cert-hero-card confirmed fade-up">
+      <div class="cn">Erkend Duurzaam</div>
+      <div class="cs">BOVAG-keurmerk, getoetst door Kiwa / Instituut voor Duurzame Mobiliteit</div>
+      <span class="cert-status ok">Bevestigd</span>
+    </div>
+    <div class="cert-hero-card fade-up">
+      <div class="cn">BOVAG-lidmaatschap &amp;<br>Private Lease Keurmerk</div>
+      <div class="cs">Nog te bevestigen</div>
+      <span class="cert-status pending">Te bevestigen</span>
+    </div>
+  </div>
+
+  <div class="cert-grid-full fade-up">
+    <div class="cert-chip"><span class="cc-name">Toyota Ichiban Award</span><span class="cc-sub">2026 — ADG Emmen</span></div>
+    <div class="cert-chip"><span class="cc-name">Drentse Onderneming</span><span class="cc-sub">Genomineerd 2026</span></div>
+    <div class="cert-chip"><span class="cc-name">Google 4,6★</span><span class="cc-sub">3.691 reviews</span></div>
+    <div class="cert-chip"><span class="cc-name">BYD-vestigingen 4,9★</span><span class="cc-sub">327+ reviews</span></div>
+    <div class="cert-chip"><span class="cc-name">Toyota Relax</span><span class="cc-sub">10 jaar garantie</span></div>
+    <div class="cert-chip"><span class="cc-name">BOVAG-omruilgarantie</span><span class="cc-sub">14 dagen</span></div>
+  </div>
+</section>
+
+<!-- IMPACT IN CIJFERS -->
+<section class="block impact">
+  <div class="block-head fade-up">
+    <span class="eyebrow">Cijfers</span>
+    <h2 class="block-title">Onze impact in cijfers</h2>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-card fade-up"><div class="cn counter" data-target="150" data-suffix="+">0</div><div class="cl">Medewerkers</div><div class="cd">Het hart van de organisatie</div></div>
+    <div class="impact-card fade-up"><div class="cn counter" data-target="7">0</div><div class="cl">Vestigingen</div><div class="cd">Drenthe &amp; Groningen</div></div>
+    <div class="impact-card fade-up"><div class="cn counter" data-target="4">0</div><div class="cl">Merken</div><div class="cd">Toyota, Lexus, BYD, Suzuki</div></div>
+    <div class="impact-card fade-up"><div class="cn counter" data-target="4.6" data-decimal="1">0</div><div class="cl">Google-score</div><div class="cd">3.691 reviews</div></div>
+  </div>
+</section>
+
+<!-- PRAKTIJKVOORBEELD -->
+<section class="block case-study">
+  <div class="case-grid">
+    <div class="case-visual fade-up">Beeld — nog toe te voegen<br>(foto medische post Gambia)</div>
+    <div class="fade-up">
+      <span class="eyebrow case-eyebrow">Praktijkvoorbeeld</span>
+      <h3>Stichting Samen voor Gambia</h3>
+      <p>Al meer dan 15 jaar speelt Martin Jutstra, eigenaar van ADG Groep, een rol in ontwikkelingswerk in Gambia, West-Afrika. Als voorzitter van Stichting Samen voor Gambia reist hij regelmatig af om samen met bestuur en vrijwilligers ontwikkelingsprojecten op te zetten en te monitoren.</p>
+      <p>Een van de meest tastbare resultaten: de realisatie van diverse medische posten, in samenwerking met de overheid van Gambia, die eerste hulp en bevallingszorg bieden op afgelegen plaatsen waar dit eerder ontbrak.</p>
+      <ul class="case-list">
+        <li>15+ jaar persoonlijke betrokkenheid van de eigenaar</li>
+        <li>Meerdere medische posten gerealiseerd in samenwerking met de Gambiaanse overheid</li>
+        <li>Structurele toegang tot eerste hulp en bevallingszorg in afgelegen gebieden</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="status-bar" id="status">
+  <div class="wrap status-inner">
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span>ESG ADG Groep, concept december 2026.</span>
+    <div class="footer-links"><a href="#overzicht">Terug naar boven</a></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+
+  // Scroll-triggered fade-ins
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Animated counters
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimal || "0", 10);
+      const suffix = el.dataset.suffix || "";
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const value = target * progress;
+        el.textContent = value.toFixed(decimals) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+  // Scrollspy nav
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = ['overzicht','pijlers','environment','social','governance','certificeringen'].map(id => document.getElementById(id)).filter(Boolean);
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => spyObserver.observe(s));
+</script>
+
+</body>
+</html>
