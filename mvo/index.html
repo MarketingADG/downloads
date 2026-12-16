@@ -406,7 +406,9 @@ code, pre { font-family: var(--font-mono); font-size: 0.95em; }
     .pillar-grid, .stat-cards, .timeline, .impact-grid, .cert-grid-full, .identity-grid, .initiative-grid, .case-grid { grid-template-columns: minmax(0,1fr) !important; }
     .pillar-card h4 { overflow-wrap: anywhere; }
     .kpi-table td.val { white-space: normal; }
-    .kpi-table td.src:empty, .kpi-table th:nth-child(3) { display: none; }
+    .kpi-table { table-layout: fixed; }
+    .kpi-table td, .kpi-table th { padding: var(--space-3) var(--space-2); overflow-wrap: anywhere; }
+    .kpi-table td.src, .kpi-table th:nth-child(3) { display: none; }
     html, body { overflow-x: hidden; }
   }
 </style>
