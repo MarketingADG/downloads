@@ -760,7 +760,7 @@ code, pre { font-family: var(--font-mono); font-size: 0.95em; }
       function tick(now) {
         const progress = Math.min((now - start) / duration, 1);
         const value = target * progress;
-        el.textContent = value.toFixed(decimals) + suffix;
+        el.textContent = value.toFixed(decimals).replace('.', ',') + suffix;
         if (progress < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
